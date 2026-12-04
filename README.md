@@ -28,6 +28,8 @@ Unzip `phish-before-lunch.zip`. You get a folder called `phish-before-lunch` wit
 5. Open the unzipped `phish-before-lunch` folder on your computer, select **everything inside it** (all files and the `src` and `public` folders), and drag them into the browser window.
    - Drag the *contents*, not the folder itself. On GitHub you should see `package.json` at the top level, not inside another folder.
    - Hidden file `.gitignore` may not show on Mac/Windows. That is fine.
+   - **Drag and drop, don't use "choose your files"**: the file picker can't select folders, and without the `src` folder Vercel fails with *"Failed to resolve /src/main.jsx"*.
+   - Before committing, check the list shows files starting with `src/` and `public/`.
 6. Scroll down and click **Commit changes**.
 
 ### Step 3. Deploy on Vercel
@@ -83,3 +85,6 @@ npm run dev      # local dev server
 npm run build    # production build into dist/
 ```
 Stack: React 19 + Vite 8, `@vercel/analytics`. No backend. Content is all original and fictional.
+
+## Single-file build (what Priyal deploys)
+`npm run build && python3 scripts/make-single-file.py dist deploy/index.html` then copy `public/og.png` next to it. Deploy just those two files (Vercel preset: Other).
